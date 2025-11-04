@@ -1,0 +1,1152 @@
+/* =============================================
+   ESTILO MEJORADO PARA CUEROMODA
+   Catálogo de Calzados - Nivel Técnico Medio
+   ============================================= */
+
+
+/* =============================================
+   1. CONFIGURACIÓN GLOBAL Y RESET
+   ============================================= */
+
+
+/* Configuración del tamaño base de fuente para usar REM
+   1rem = 10px para facilitar cálculos */
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    /* Desplazamiento suave al hacer clic en anclas */
+}
+
+
+/* Aplicar box-sizing a todos los elementos
+   Esto incluye padding y border en el ancho total */
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+
+/* Estilos base del body con mejor tipografía */
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.6rem;
+    /* 16px */
+    line-height: 1.8;
+    /* Mejor legibilidad (antes era 2) */
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    /* Fondo degradado suave */
+    color: #333;
+    /* Color de texto más legible */
+}
+
+
+/* =============================================
+   2. UTILIDADES Y CLASES REUTILIZABLES
+   ============================================= */
+
+
+/* Contenedor principal que centra el contenido
+   Ancho máximo de 1200px con margen automático */
+
+.contenedor {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    /* Padding lateral para móviles */
+}
+
+
+/* Clase para eliminar márgenes (útil en varios elementos) */
+
+.no-margin {
+    margin: 0;
+}
+
+
+/* =============================================
+   3. TIPOGRAFÍA Y ENCABEZADOS
+   ============================================= */
+
+
+/* Tipografía común para todos los encabezados */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'PT Sans', sans-serif;
+    font-weight: 700;
+    margin: 2rem 0;
+    letter-spacing: -0.5px;
+    /* Espaciado más compacto y elegante */
+}
+
+
+/* H1 - Título principal del sitio */
+
+h1 {
+    font-size: 4.8rem;
+    /* 48px */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    /* Sombra para mayor contraste */
+}
+
+
+/* H2 - Títulos de sección */
+
+h2 {
+    text-align: center;
+    font-size: 4rem;
+    /* 40px */
+    line-height: 1.2;
+    color: #2c3e50;
+    /* Color más profesional */
+    margin: 4rem 0 3rem 0;
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+
+/* Línea decorativa debajo de H2 */
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #3498db, transparent);
+    border-radius: 2px;
+}
+
+
+/* H3 - Subtítulos de categorías */
+
+h3 {
+    text-align: center;
+    font-size: 3.2rem;
+    /* 32px */
+    color: #34495e;
+    margin: 3rem 0 2rem 0;
+}
+
+
+/* H4 - Títulos menores */
+
+h4 {
+    font-size: 2.8rem;
+    /* 28px */
+}
+
+
+/* Todas las imágenes son responsivas por defecto */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* =============================================
+   4. HEADER - ENCABEZADO DEL SITIO
+   ============================================= */
+
+
+/* Header principal con imagen de fondo */
+
+.site-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), /* Overlay oscuro para mejor legibilidad */
+    url(../img/portada.jpg);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* Efecto parallax */
+    min-height: 600px;
+    /* Cambiar max por min para mayor flexibilidad */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    /* Sombra para profundidad */
+}
+
+
+/* Efecto de overlay animado en el header */
+
+.site-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(155, 89, 182, 0.1) 100%);
+    pointer-events: none;
+    /* No interfiere con los clics */
+}
+
+
+/* Enlaces del header en color blanco */
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    /* Transición suave en hover */
+}
+
+
+/* Efecto hover en enlaces del header */
+
+.site-header a:hover {
+    color: #3498db;
+    /* Color azul al pasar el mouse */
+    transform: translateY(-2px);
+    /* Levanta ligeramente el elemento */
+}
+
+
+/* Logo/título principal del sitio */
+
+.site-header h1 {
+    text-align: center;
+    font-weight: 400;
+    margin: 2rem 0;
+    font-size: 5rem;
+    /* Ligeramente más grande */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    /* Por encima del overlay */
+}
+
+
+/* Parte resaltada del logo (Moda) */
+
+.site-header h1 span {
+    font-weight: 700;
+    color: #3498db;
+    /* Color distintivo para "Moda" */
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+
+/* Efecto hover en el span del logo */
+
+.site-header h1:hover span {
+    transform: scale(1.1);
+    /* Aumenta el tamaño al hover */
+    color: #2ecc71;
+    /* Cambia a verde */
+}
+
+
+/* =============================================
+   5. BARRA DE NAVEGACIÓN
+   ============================================= */
+
+
+/* Barra que contiene logo y navegación */
+
+.barra {
+    padding: 2rem 0;
+    position: relative;
+    z-index: 2;
+    /* Por encima del overlay del header */
+}
+
+
+/* Layout en escritorio: flexbox horizontal */
+
+@media (min-width: 768px) {
+    .barra {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* =============================================
+   6. MENÚ DE NAVEGACIÓN
+   ============================================= */
+
+
+/* Estilos de los enlaces de navegación */
+
+.navegacion a {
+    text-align: center;
+    display: block;
+    font-size: 1.8rem;
+    /* 18px */
+    color: #fff;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    /* Para el efecto de background animado */
+}
+
+
+/* Efecto de fondo al hacer hover en navegación móvil */
+
+.navegacion a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(52, 152, 219, 0.3);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.navegacion a:hover::before {
+    left: 0;
+    /* El fondo se desliza de izquierda a derecha */
+}
+
+
+/* Efecto hover en enlaces de navegación */
+
+.navegacion a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Navegación en escritorio: inline horizontal */
+
+@media (min-width: 768px) {
+    .navegacion a {
+        display: inline-block;
+        margin-right: 2rem;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    /* Eliminar margen derecho del último enlace */
+    .navegacion a:last-of-type {
+        margin-right: 0;
+    }
+}
+
+
+/* =============================================
+   7. TEXTO HERO DEL HEADER
+   ============================================= */
+
+
+/* Sección de texto principal en el header */
+
+.texto-header {
+    color: #fff;
+    text-align: center;
+    margin-top: 5rem;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease-out;
+    /* Animación de entrada */
+}
+
+
+/* Posición del texto hero en escritorio */
+
+@media (min-width: 768px) {
+    .texto-header {
+        margin-top: 100px;
+        margin-bottom: 100px;
+    }
+}
+
+
+/* Título H2 dentro del texto hero */
+
+.texto-header h2 {
+    color: #fff;
+    font-size: 4.5rem;
+    /* Más grande para impacto */
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Línea decorativa para el texto hero */
+
+.texto-header h2::after {
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+
+
+/* Párrafo descriptivo en el hero */
+
+.texto-header p {
+    font-size: 2.4rem;
+    /* Más grande (antes 2.2rem) */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+
+/* Animación de entrada para el texto hero */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =============================================
+   8. SLIDER SWIPER
+   ============================================= */
+
+
+/* Contenedor del slider Swiper */
+
+.swiper {
+    width: 100%;
+    max-width: 800px;
+    /* Ancho máximo más grande */
+    height: 450px;
+    /* Altura aumentada */
+    margin: 4rem auto;
+    /* Centrado con más margen */
+    border-radius: 15px;
+    /* Bordes redondeados */
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    /* Sombra dramática */
+}
+
+
+/* Imágenes dentro del slider */
+
+.swiper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Mantiene proporción cubriendo el área */
+}
+
+
+/* Personalización de la paginación de Swiper */
+
+.swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.5;
+    width: 12px;
+    height: 12px;
+    transition: all 0.3s ease;
+}
+
+
+/* Bullet activo de la paginación */
+
+.swiper-pagination-bullet-active {
+    background: #3498db;
+    opacity: 1;
+    transform: scale(1.3);
+    /* Más grande cuando está activo */
+}
+
+
+/* Responsive del slider en móviles */
+
+@media (max-width: 768px) {
+    .swiper {
+        height: 300px;
+        /* Altura reducida en móvil */
+        margin: 2rem auto;
+    }
+}
+
+
+/* =============================================
+   9. GRID DE PRODUCTOS
+   ============================================= */
+
+
+/* Sistema de grid para mostrar productos */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Grid responsivo automático */
+    gap: 3rem;
+    /* Espacio entre productos aumentado */
+    margin: 3rem 0;
+    padding: 2rem 0;
+}
+
+
+/* Grid en tablet: 2 columnas */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+    }
+}
+
+
+/* Grid en desktop: 3 columnas */
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+}
+
+
+/* =============================================
+   10. TARJETAS DE PRODUCTO
+   ============================================= */
+
+
+/* Tarjeta individual de producto */
+
+.producto {
+    background: #ffffff;
+    /* Fondo blanco limpio */
+    padding: 0;
+    /* Sin padding interno */
+    border-radius: 15px;
+    /* Bordes muy redondeados */
+    overflow: hidden;
+    /* Para que la imagen respete el border-radius */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    /* Sombra suave */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Transición suave */
+    position: relative;
+    cursor: pointer;
+}
+
+
+/* Efecto hover en la tarjeta de producto */
+
+.producto:hover {
+    transform: translateY(-15px) scale(1.02);
+    /* Levanta y agranda */
+    box-shadow: 0 20px 40px rgba(52, 152, 219, 0.3);
+    /* Sombra azul más dramática */
+}
+
+
+/* Efecto de brillo al hacer hover */
+
+.producto::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.producto:hover::before {
+    left: 100%;
+    /* El brillo se desliza de izquierda a derecha */
+}
+
+
+/* Enlaces dentro de la tarjeta */
+
+.producto a {
+    text-decoration: none;
+    display: block;
+    height: 100%;
+}
+
+
+/* Contenedor de la imagen del producto */
+
+.producto__imagen {
+    width: 100%;
+    height: 350px;
+    /* Altura fija para uniformidad */
+    object-fit: cover;
+    /* Cubre el área manteniendo proporción */
+    transition: transform 0.5s ease;
+}
+
+
+/* Zoom en la imagen al hacer hover */
+
+.producto:hover .producto__imagen {
+    transform: scale(1.1);
+    /* Agranda la imagen */
+}
+
+
+/* Contenedor de información del producto */
+
+.producto__informacion {
+    padding: 2rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.9) 20%);
+    position: relative;
+}
+
+
+/* Nombre del producto */
+
+.producto__nombre {
+    color: #2c3e50;
+    font-size: 2.4rem;
+    /* Tamaño reducido para mejor proporción */
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+
+/* Precio del producto */
+
+.producto__precio {
+    color: #27ae60;
+    /* Verde para indicar precio */
+    font-weight: 900;
+    font-size: 3rem;
+    /* Más grande y prominente */
+    text-align: center;
+    line-height: 1;
+    margin-top: 1rem;
+}
+
+
+/* Badge o etiqueta en el producto (opcional para futuro) */
+
+.producto__badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =============================================
+   11. BOTONES Y LLAMADAS A LA ACCIÓN
+   ============================================= */
+
+
+/* Contenedor del botón de catálogo completo */
+
+.catalogo-completo {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin: 3rem 0;
+}
+
+
+/* Estilo del botón principal */
+
+.boton {
+    text-decoration: none;
+    display: inline-block;
+    background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+    /* Gradiente azul a verde */
+    color: #ffffff;
+    font-size: 2rem;
+    padding: 2rem 5rem;
+    /* Más padding para botón más grande */
+    border-radius: 50px;
+    /* Muy redondeado */
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+    /* Sombra azul */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Efecto de brillo deslizante en el botón */
+
+.boton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+
+/* Activar el brillo al hacer hover */
+
+.boton:hover::before {
+    left: 100%;
+}
+
+
+/* Efecto hover del botón */
+
+.boton:hover {
+    transform: translateY(-5px) scale(1.05);
+    /* Levanta y agranda */
+    box-shadow: 0 15px 40px rgba(52, 152, 219, 0.6);
+    /* Sombra más dramática */
+}
+
+
+/* Efecto al hacer clic en el botón */
+
+.boton:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.5);
+}
+
+
+/* Responsive del botón en móviles */
+
+@media (max-width: 768px) {
+    .boton {
+        padding: 1.5rem 3rem;
+        font-size: 1.8rem;
+    }
+}
+
+
+/* =============================================
+   12. FOOTER - PIE DE PÁGINA
+   ============================================= */
+
+
+/* Footer principal del sitio */
+
+.site-footer {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    /* Fondo degradado oscuro */
+    padding: 4rem 2rem;
+    margin-top: 6rem;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    /* Sombra superior */
+    position: relative;
+}
+
+
+/* Línea decorativa superior del footer */
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71, #e74c3c, #f39c12);
+}
+
+
+/* Barra del footer (sin cambios estructurales) */
+
+.site-footer .barra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+
+/* Layout del footer en escritorio */
+
+@media (min-width: 768px) {
+    .site-footer .barra {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* Logo/texto en el footer */
+
+.site-footer p {
+    color: #ffffff;
+    font-size: 3rem;
+    /* Reducido para mejor proporción */
+    font-weight: 400;
+    font-family: 'PT Sans', sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* Parte resaltada del logo en el footer */
+
+.site-footer p span {
+    font-weight: 700;
+    color: #3498db;
+}
+
+
+/* Enlaces del footer */
+
+.site-footer a {
+    color: #ecf0f1;
+    transition: all 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: #3498db;
+}
+
+
+/* Navegación en el footer */
+
+.site-footer .navegacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .site-footer .navegacion {
+        flex-direction: row;
+    }
+}
+
+
+/* Enlaces de navegación en el footer */
+
+.site-footer .navegacion a {
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1.6rem;
+}
+
+.site-footer .navegacion a:hover {
+    background-color: rgba(52, 152, 219, 0.2);
+}
+
+
+/* =============================================
+   13. REDES SOCIALES
+   ============================================= */
+
+
+/* Contenedor de iconos de redes sociales */
+
+.redes-sociales {
+    padding: 2rem 0;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+
+/* Botones individuales de redes sociales */
+
+.redes-sociales a {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #ffffff 0%, #ecf0f1 100%);
+    /* Fondo blanco degradado */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Efecto de color de fondo al hacer hover */
+
+.redes-sociales a::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.redes-sociales a:hover::before {
+    opacity: 1;
+    /* Mostrar fondo de color al hover */
+}
+
+
+/* Efecto hover en los botones de redes */
+
+.redes-sociales a:hover {
+    transform: translateY(-8px) rotate(10deg);
+    /* Levanta y rota */
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.4);
+}
+
+
+/* Iconos dentro de los botones */
+
+.redes-sociales img {
+    width: 35px;
+    height: 35px;
+    position: relative;
+    z-index: 1;
+    transition: filter 0.3s ease;
+}
+
+
+/* Cambiar color del icono al hacer hover (a blanco) */
+
+.redes-sociales a:hover img {
+    filter: brightness(0) invert(1);
+    /* Convierte a blanco */
+}
+
+
+/* Colores específicos por red social al hacer hover */
+
+.redes-sociales a:nth-child(1):hover {
+    /* WhatsApp */
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+}
+
+.redes-sociales a:nth-child(2):hover {
+    /* TikTok */
+    background: linear-gradient(135deg, #000000 0%, #EE1D52 100%);
+}
+
+.redes-sociales a:nth-child(3):hover {
+    /* Instagram */
+    background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #FCAF45 100%);
+}
+
+
+/* =============================================
+   14. ANIMACIONES ADICIONALES
+   ============================================= */
+
+
+/* Animación de fade in para elementos al cargar */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Aplicar animación fade in a los productos */
+
+.producto {
+    animation: fadeIn 0.6s ease-out;
+}
+
+
+/* Retraso escalonado en la aparición de productos */
+
+.producto:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.producto:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.producto:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.producto:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.producto:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.producto:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+
+/* =============================================
+   15. RESPONSIVE FINAL Y AJUSTES
+   ============================================= */
+
+
+/* Ajustes generales para tablets */
+
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 4rem;
+    }
+    h2 {
+        font-size: 3.5rem;
+    }
+    h3 {
+        font-size: 2.8rem;
+    }
+}
+
+
+/* Ajustes para móviles */
+
+@media (max-width: 768px) {
+    html {
+        font-size: 60%;
+        /* Reduce ligeramente el tamaño base */
+    }
+    h1 {
+        font-size: 3.5rem;
+    }
+    h2 {
+        font-size: 3rem;
+    }
+    h3 {
+        font-size: 2.5rem;
+    }
+    .site-header {
+        min-height: 500px;
+    }
+    .texto-header {
+        margin-top: 3rem;
+        padding: 2rem 1rem;
+    }
+    .texto-header h2 {
+        font-size: 3rem;
+    }
+    .texto-header p {
+        font-size: 1.8rem;
+    }
+    .producto__imagen {
+        height: 250px;
+    }
+    .redes-sociales a {
+        width: 50px;
+        height: 50px;
+    }
+    .redes-sociales img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* Ajustes para móviles pequeños */
+
+@media (max-width: 480px) {
+    html {
+        font-size: 55%;
+    }
+    .contenedor {
+        width: 98%;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+        /* Una sola columna */
+        gap: 2rem;
+    }
+    .site-footer p {
+        font-size: 2.5rem;
+    }
+}
+
+
+/* =============================================
+   16. MEJORAS DE ACCESIBILIDAD
+   ============================================= */
+
+
+/* Enfoque visible para navegación por teclado */
+
+a:focus,
+button:focus {
+    outline: 3px solid #3498db;
+    outline-offset: 3px;
+}
+
+
+/* Mejorar contraste en hover para accesibilidad */
+
+.navegacion a:focus,
+.boton:focus {
+    outline: 3px solid #ffffff;
+}
+
+
+/* =============================================
+   17. OPTIMIZACIONES DE RENDIMIENTO
+   ============================================= */
+
+
+/* Suavizar el renderizado de fuentes */
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Mejorar el rendimiento de las animaciones */
+
+.producto,
+.boton,
+.redes-sociales a,
+.navegacion a {
+    will-change: transform;
+    /* Optimiza las animaciones de transform */
+}
+
+
+/* =============================================
+   FIN DEL ARCHIVO CSS
+   Desarrollado para: CueroModa - Catálogo de Calzados
+   Nivel: Técnico Medio en Sistemas Informáticos
+   ============================================= */
